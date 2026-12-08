@@ -1,0 +1,288 @@
+version = 1
+
+# Default for Enewald-authored recipes, metadata, and helper modules.
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Eino Korte"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "NOTICE"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 Eino Korte",
+  "2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors",
+]
+SPDX-License-Identifier = "MIT"
+SPDX-FileComment = "Retains the verbatim Nixpkgs MIT copyright and permission notice alongside the Enewald patch provenance audit."
+
+# Imported FreeBSD bootstrap recipes from NixOS/nixpkgs @ 6510408d147d8c5e6d76043e899e9251756f6a75.
+[[annotations]]
+path = [
+  "freebsd-bootstrap/LICENSE",
+  "freebsd-bootstrap/setup-hook.sh",
+  "freebsd-bootstrap/source.json",
+  "freebsd-bootstrap/lib/**",
+  "freebsd-bootstrap/components/**/*.nix",
+  "freebsd-bootstrap/components/**/*.sh",
+  "freebsd-bootstrap/components/**/*.bash",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors"
+SPDX-License-Identifier = "MIT"
+SPDX-FileComment = "Imported from NixOS/nixpkgs commit 6510408d147d8c5e6d76043e899e9251756f6a75."
+
+[[annotations]]
+path = [
+  "freebsd-bootstrap/README.md",
+  "freebsd-bootstrap/default.nix",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors",
+  "2026 Eino Korte",
+]
+SPDX-License-Identifier = "MIT"
+SPDX-FileComment = "Imported and adapted from NixOS/nixpkgs commit 6510408d147d8c5e6d76043e899e9251756f6a75."
+
+[[annotations]]
+path = [
+  "freebsd-bootstrap/patches/**",
+  "freebsd-bootstrap/components/rpcgen/rpcgen-glibc-hack.patch",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors",
+  "The FreeBSD Project",
+]
+SPDX-License-Identifier = "MIT AND BSD-2-Clause"
+SPDX-FileComment = "Nixpkgs FreeBSD bootstrap patches imported from commit 6510408d147d8c5e6d76043e899e9251756f6a75, containing diff context from FreeBSD 15.0."
+
+# --- Audited vendored patches under by-name/ (all 29 files) ---
+
+[[annotations]]
+path = [
+  "by-name/ba/bash/pgrp-pipe-5.patch",
+  "by-name/ba/bash-noninteractive/pgrp-pipe-5.patch",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors",
+  "Free Software Foundation, Inc.",
+]
+SPDX-License-Identifier = "MIT AND GPL-3.0-or-later"
+SPDX-FileComment = "Imported verbatim from Nixpkgs pkgs/shells/bash/pgrp-pipe-5.patch (commit 6510408d147d8c5e6d76043e899e9251756f6a75); patches GNU Bash configure."
+
+[[annotations]]
+path = "by-name/bz/bzip2/CVE-2026-42250.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 Mark Wielaard",
+  "1996-2010 Julian R Seward",
+]
+SPDX-License-Identifier = "bzip2-1.0.6"
+SPDX-FileComment = "Upstream bzip2 commit 35d122a3df8b0cc4082a4d89fdc6ee99f375fe67, imported verbatim from Nixpkgs pkgs/tools/compression/bzip2/patches/CVE-2026-42250.patch."
+
+[[annotations]]
+path = "by-name/bz/bzip2/bzip2-1.0.6.2-autoconfiscated.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "Stanislav Brabec",
+  "2005, 2008, 2010-2011 Free Software Foundation, Inc.",
+  "1996-2010 Julian R Seward",
+]
+SPDX-License-Identifier = "bzip2-1.0.6 AND FSFULLR"
+SPDX-FileComment = "Imported verbatim from Nixpkgs pkgs/tools/compression/bzip2/patches/bzip2-1.0.6.2-autoconfiscated.patch. Contains SUSE autotools wrapper files (no standalone license header; intended for bzip2) and GNU gettext m4/visibility.m4 (FSFULLR). See NOTICE."
+
+[[annotations]]
+path = "by-name/cm/cmocka/uintptr_t.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors",
+  "cmocka contributors",
+]
+SPDX-License-Identifier = "MIT AND Apache-2.0"
+SPDX-FileComment = "Imported verbatim from Nixpkgs pkgs/by-name/cm/cmocka/uintptr_t.patch (commit 6510408d147d8c5e6d76043e899e9251756f6a75)."
+
+[[annotations]]
+path = "by-name/co/coreutils/CVE-2026-56391.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 Paul Eggert",
+  "Free Software Foundation, Inc.",
+]
+SPDX-License-Identifier = "GPL-3.0-or-later"
+SPDX-FileComment = "Upstream GNU coreutils commit d64e35a8a4c0e4608321433e0d84d917e4e36371, imported from Nixpkgs pkgs/by-name/co/coreutils/CVE-2026-56391.patch with commit header stripped."
+
+[[annotations]]
+path = "by-name/co/coreutils/CVE-2026-56392.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 Pádraig Brady",
+  "Free Software Foundation, Inc.",
+]
+SPDX-License-Identifier = "GPL-3.0-or-later"
+SPDX-FileComment = "Upstream GNU coreutils commit b60a159fdc5bfcf9988d3a4cb6f53abe8ad5d35d, imported from Nixpkgs pkgs/by-name/co/coreutils/CVE-2026-56392.patch with commit header stripped."
+
+[[annotations]]
+path = [
+  "by-name/db/db/CVE-2017-10140-4.8-cwd-db_config.patch",
+  "by-name/db/db/clang-4.8.patch",
+  "by-name/db/db/darwin-mutexes-4.8.patch",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors",
+  "Oracle and/or its affiliates",
+]
+SPDX-License-Identifier = "MIT AND Sleepycat"
+SPDX-FileComment = "Imported verbatim from Nixpkgs pkgs/development/libraries/db/ (commit 6510408d147d8c5e6d76043e899e9251756f6a75); patches Berkeley DB 4.8.30."
+
+[[annotations]]
+path = "by-name/fa/fastfetch/freebsd-no-libbluetooth.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 Eino Korte",
+  "fastfetch contributors",
+]
+SPDX-License-Identifier = "MIT"
+SPDX-FileComment = "Original Enewald patch against fastfetch CMakeLists.txt."
+
+[[annotations]]
+path = "by-name/ga/gawk/node-struct-without-gmp-mpfr.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 Arnold D. Robbins",
+  "Free Software Foundation, Inc.",
+]
+SPDX-License-Identifier = "GPL-3.0-or-later"
+SPDX-FileComment = "Upstream GNU awk commit bf85f8a3175af703597082d4c7e0abc2066a44d3, imported verbatim from Nixpkgs pkgs/tools/text/gawk/node-struct-without-gmp-mpfr.patch."
+
+[[annotations]]
+path = "by-name/ke/keyutils/0001-Remove-unused-function-after_eq.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2020 Christian Kampka",
+  "keyutils contributors",
+]
+SPDX-License-Identifier = "GPL-2.0-or-later"
+SPDX-FileComment = "Commit 59d91e57d103fb4686d2f45ee3c688878244367a, imported verbatim from Nixpkgs pkgs/by-name/ke/keyutils/0001-Remove-unused-function-after_eq.patch."
+
+[[annotations]]
+path = "by-name/ke/keyutils/conf-symlink.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors",
+  "keyutils contributors",
+]
+SPDX-License-Identifier = "MIT AND GPL-2.0-or-later"
+SPDX-FileComment = "Imported verbatim from Nixpkgs pkgs/by-name/ke/keyutils/conf-symlink.patch (commit 6510408d147d8c5e6d76043e899e9251756f6a75)."
+
+[[annotations]]
+path = "by-name/ke/keyutils/pkg-config-static.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2023 Daniel Hill",
+  "keyutils contributors",
+]
+SPDX-License-Identifier = "GPL-2.0-or-later"
+SPDX-FileComment = "Upstream keyutils commit 4e58e9a45b87f9409d80a559984a3405d8d5a975, imported verbatim from Nixpkgs pkgs/by-name/ke/keyutils/pkg-config-static.patch."
+
+[[annotations]]
+path = "by-name/kr/krb5/CVE-2026-11850.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 Sebastián Alba",
+  "Massachusetts Institute of Technology",
+]
+SPDX-License-Identifier = "MIT"
+SPDX-FileComment = "Upstream MIT krb5 commit 2a5fd83d4436583f2ddc0e193269a4d800ee45c4 (PR #1505), imported verbatim from Nixpkgs pkgs/by-name/kr/krb5/CVE-2026-11850.patch."
+
+[[annotations]]
+path = "by-name/kr/krb5/CVE-2026-40355-and-CVE-2026-40356.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 Greg Hudson",
+  "Massachusetts Institute of Technology",
+]
+SPDX-License-Identifier = "MIT"
+SPDX-FileComment = "Upstream MIT krb5 commit acea6182e46fff3d1d64a3172cdff307b07ca441 (PR #1506), imported verbatim from Nixpkgs pkgs/by-name/kr/krb5/CVE-2026-40355-and-CVE-2026-40356.patch."
+
+[[annotations]]
+path = "by-name/li/libressl/tls-default-ca-file.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 Kenjiro Nakayama",
+  "LibreSSL contributors",
+]
+SPDX-License-Identifier = "ISC"
+SPDX-FileComment = "Upstream libressl/portable commit c85e07d0d68129fc1b1c9039b266099c8d735c3d (PR #1303)."
+
+[[annotations]]
+path = "by-name/li/libssh2/CVE-2026-7598.patch"
+precedence = "override"
+SPDX-FileCopyrightText = "libssh2 contributors"
+SPDX-License-Identifier = "BSD-3-Clause"
+SPDX-FileComment = "Upstream libssh2/libssh2 commit 256d04b60d80bf1190e96b0ad1e91b2174d744b1, imported verbatim from Nixpkgs pkgs/by-name/li/libssh2/CVE-2026-7598.patch."
+
+[[annotations]]
+path = [
+  "by-name/op/openssh/dont_create_privsep_path.patch",
+  "by-name/op/openssh/ssh-keysign-8.5.patch",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors",
+  "OpenSSH contributors",
+]
+SPDX-License-Identifier = "MIT AND BSD-2-Clause"
+SPDX-FileComment = "Imported verbatim from Nixpkgs pkgs/tools/networking/openssh/ (commit 6510408d147d8c5e6d76043e899e9251756f6a75)."
+
+[[annotations]]
+path = [
+  "by-name/op/openssl/nix-ssl-cert-file.patch",
+  "by-name/op/openssl/openssl-disable-kernel-detection.patch",
+  "by-name/op/openssl/use-etc-ssl-certs-darwin.patch",
+  "by-name/op/openssl/use-etc-ssl-certs.patch",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors",
+  "The OpenSSL Project Authors",
+]
+SPDX-License-Identifier = "MIT AND Apache-2.0"
+SPDX-FileComment = "Imported verbatim from Nixpkgs pkgs/development/libraries/openssl/3.5/ (commit 6510408d147d8c5e6d76043e899e9251756f6a75)."
+
+[[annotations]]
+path = [
+  "by-name/re/readline/link-against-ncurses.patch",
+  "by-name/re/readline/no-arch_only-8.2.patch",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors",
+  "Free Software Foundation, Inc.",
+]
+SPDX-License-Identifier = "MIT AND GPL-3.0-or-later"
+SPDX-FileComment = "Imported verbatim from Nixpkgs pkgs/development/libraries/readline/ (commit 6510408d147d8c5e6d76043e899e9251756f6a75)."
+
+[[annotations]]
+path = "by-name/wh/which/gcc15.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2025 Khem Raj",
+  "Free Software Foundation, Inc.",
+]
+SPDX-License-Identifier = "GPL-3.0-or-later"
+SPDX-FileComment = "From which-bugs mailing list (2025-03), imported verbatim from Nixpkgs pkgs/by-name/wh/which/gcc15.patch."
+
+[[annotations]]
+path = "by-name/zl/zlib/export-variable.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 Robert Wolke",
+  "Jean-loup Gailly and Mark Adler",
+]
+SPDX-License-Identifier = "Zlib"
+SPDX-FileComment = "Upstream madler/zlib commit 3625bc4c8e2015bbd0d902c75d9ef8bb5a8a3c17 (PR #1171), imported verbatim from Nixpkgs pkgs/development/libraries/zlib/export-variable.patch."

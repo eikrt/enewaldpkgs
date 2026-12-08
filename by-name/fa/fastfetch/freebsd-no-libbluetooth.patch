@@ -1,0 +1,19 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -817,7 +817,7 @@
+         )
+     else()
+         list(APPEND LIBFASTFETCH_SRC
+-            src/detection/bluetooth/bluetooth_bsd.c
++            src/detection/bluetooth/bluetooth_nosupport.c
+             src/detection/processes/processes_bsd.c
+             src/detection/top/top_bsd.c
+             src/detection/wifi/wifi_bsd.c
+@@ -2003,7 +2003,6 @@
+     target_link_libraries(libfastfetch
+         PRIVATE "m"
+         PRIVATE "usbhid"
+-        PRIVATE "bluetooth"
+     )
+     if(NOT DragonFly)
+         target_link_libraries(libfastfetch

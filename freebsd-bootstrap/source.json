@@ -1,0 +1,18 @@
+{
+  "hash": "sha256-rr/NWV+oIidsYy4e/zW3Kqtyryt1YdCV2MBarfLJYOM=",
+  "ref": "release/15.0.0",
+  "refType": "tag",
+  "rev": "7aedc8de6446ad5a10d553b926423c689f0a3363",
+  "supported": false,
+  "version": {
+    "branch": "RELEASE",
+    "major": 15,
+    "minor": 0,
+    "patch": 0,
+    "reldate": "1500068",
+    "release": "15.0-RELEASE",
+    "revision": "15.0",
+    "type": "FreeBSD",
+    "version": "FreeBSD 15.0-RELEASE"
+  }
+}

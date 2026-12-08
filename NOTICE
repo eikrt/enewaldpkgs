@@ -1,0 +1,115 @@
+# Third-Party Notices and Patch Provenance (`enewaldpkgs`)
+
+This repository (`enewaldpkgs`) is licensed under the MIT License (see `LICENSE`),
+except for third-party components, imported Nixpkgs files, and vendored upstream
+or distribution patches whose copyright notices and license terms are documented
+below and in `REUSE.toml`. Canonical SPDX license texts for all referenced
+licenses are included under `LICENSES/`.
+
+When redistributing `enewaldpkgs` as a source archive, store path, or recipe
+bundle, retain `LICENSE`, `NOTICE`, `REUSE.toml`, `freebsd-bootstrap/LICENSE`,
+and `LICENSES/`.
+
+---
+
+## 1. Nixpkgs Retained Copyright and Permission Notice
+
+The `freebsd-bootstrap/` directory and 27 of the 29 patch files under `by-name/`
+(25 byte-for-byte identical, plus 2 GNU coreutils CVE patches with git commit
+headers stripped) were imported from `NixOS/nixpkgs` at commit
+`6510408d147d8c5e6d76043e899e9251756f6a75`.
+
+The following verbatim Nixpkgs copyright and permission notice applies to all
+files imported from Nixpkgs (also retained in `freebsd-bootstrap/LICENSE`):
+
+```text
+Copyright (c) 2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+Files under `freebsd-bootstrap/patches/` and
+`freebsd-bootstrap/components/rpcgen/rpcgen-glibc-hack.patch` are Nixpkgs
+packaging patches containing diff context from FreeBSD 15.0 (`BSD-2-Clause`).
+
+---
+
+## 2. Vendored Patch Audit (`by-name/`)
+
+Individual patch files can contain upstream code or diff context governed by
+the target upstream project's own license in addition to Nixpkgs' MIT terms.
+Every patch file under `by-name/` is audited below against pinned Nixpkgs
+commit `6510408d147d8c5e6d76043e899e9251756f6a75`:
+
+| Patch Path | Nixpkgs Match | Origin / Upstream Reference | Author / Copyright | SPDX License |
+|---|---|---|---|---|
+| `by-name/ba/bash/pgrp-pipe-5.patch` | Exact (`pkgs/shells/bash/pgrp-pipe-5.patch`) | Nixpkgs PR #77196 | Nixpkgs/NixOS contributors; Free Software Foundation, Inc. | `MIT AND GPL-3.0-or-later` |
+| `by-name/ba/bash-noninteractive/pgrp-pipe-5.patch` | Exact (`pkgs/shells/bash/pgrp-pipe-5.patch`) | Nixpkgs PR #77196 (duplicate of `ba/bash/pgrp-pipe-5.patch`) | Nixpkgs/NixOS contributors; Free Software Foundation, Inc. | `MIT AND GPL-3.0-or-later` |
+| `by-name/bz/bzip2/CVE-2026-42250.patch` | Exact (`pkgs/tools/compression/bzip2/patches/CVE-2026-42250.patch`) | Upstream bzip2 commit `35d122a3df8b0cc4082a4d89fdc6ee99f375fe67` | Mark Wielaard; Julian R Seward / bzip2 contributors | `bzip2-1.0.6` |
+| `by-name/bz/bzip2/bzip2-1.0.6.2-autoconfiscated.patch` | Exact (`pkgs/tools/compression/bzip2/patches/bzip2-1.0.6.2-autoconfiscated.patch`) | Stanislav Brabec (SUSE) autoconfiscation patch + GNU gettext `m4/visibility.m4` (see note below) | Stanislav Brabec; Free Software Foundation, Inc. (2005, 2008, 2010-2011); Julian R Seward / bzip2 contributors | `bzip2-1.0.6 AND FSFULLR` |
+| `by-name/cm/cmocka/uintptr_t.patch` | Exact (`pkgs/by-name/cm/cmocka/uintptr_t.patch`) | Nixpkgs patch referencing Alpine aports `musl_uintptr.patch` | Nixpkgs/NixOS contributors; cmocka contributors | `MIT AND Apache-2.0` |
+| `by-name/co/coreutils/CVE-2026-56391.patch` | Diff-body match (`pkgs/by-name/co/coreutils/CVE-2026-56391.patch`, commit header stripped) | Upstream GNU coreutils commit `d64e35a8a4c0e4608321433e0d84d917e4e36371` | Paul Eggert; Free Software Foundation, Inc. | `GPL-3.0-or-later` |
+| `by-name/co/coreutils/CVE-2026-56392.patch` | Diff-body match (`pkgs/by-name/co/coreutils/CVE-2026-56392.patch`, commit header stripped) | Upstream GNU coreutils commit `b60a159fdc5bfcf9988d3a4cb6f53abe8ad5d35d` | Pádraig Brady; Free Software Foundation, Inc. | `GPL-3.0-or-later` |
+| `by-name/db/db/CVE-2017-10140-4.8-cwd-db_config.patch` | Exact (`pkgs/development/libraries/db/CVE-2017-10140-4.8-cwd-db_config.patch`) | Nixpkgs patch for Berkeley DB 4.8.30 | Nixpkgs/NixOS contributors; Oracle / Berkeley DB contributors | `MIT AND Sleepycat` |
+| `by-name/db/db/clang-4.8.patch` | Exact (`pkgs/development/libraries/db/clang-4.8.patch`) | Nixpkgs patch for Berkeley DB 4.8.30 | Nixpkgs/NixOS contributors; Oracle / Berkeley DB contributors | `MIT AND Sleepycat` |
+| `by-name/db/db/darwin-mutexes-4.8.patch` | Exact (`pkgs/development/libraries/db/darwin-mutexes-4.8.patch`) | Nixpkgs patch for Berkeley DB 4.8.30 | Nixpkgs/NixOS contributors; Oracle / Berkeley DB contributors | `MIT AND Sleepycat` |
+| `by-name/fa/fastfetch/freebsd-no-libbluetooth.patch` | None (original to Enewald) | Authored for EnewaldOS FreeBSD cross-build | Eino Korte; fastfetch contributors | `MIT` |
+| `by-name/ga/gawk/node-struct-without-gmp-mpfr.patch` | Exact (`pkgs/tools/text/gawk/node-struct-without-gmp-mpfr.patch`) | Upstream GNU awk commit `bf85f8a3175af703597082d4c7e0abc2066a44d3` | Arnold D. Robbins; Free Software Foundation, Inc. | `GPL-3.0-or-later` |
+| `by-name/ke/keyutils/0001-Remove-unused-function-after_eq.patch` | Exact (`pkgs/by-name/ke/keyutils/0001-Remove-unused-function-after_eq.patch`) | Patch commit `59d91e57d103fb4686d2f45ee3c688878244367a` | Christian Kampka; keyutils contributors | `GPL-2.0-or-later` |
+| `by-name/ke/keyutils/conf-symlink.patch` | Exact (`pkgs/by-name/ke/keyutils/conf-symlink.patch`) | Nixpkgs patch for keyutils | Nixpkgs/NixOS contributors; keyutils contributors | `MIT AND GPL-2.0-or-later` |
+| `by-name/ke/keyutils/pkg-config-static.patch` | Exact (`pkgs/by-name/ke/keyutils/pkg-config-static.patch`) | Upstream keyutils commit `4e58e9a45b87f9409d80a559984a3405d8d5a975` (`lore.kernel.org`) | Daniel Hill; David Howells; keyutils contributors | `GPL-2.0-or-later` |
+| `by-name/kr/krb5/CVE-2026-11850.patch` | Exact (`pkgs/by-name/kr/krb5/CVE-2026-11850.patch`) | Upstream MIT krb5 commit `2a5fd83d4436583f2ddc0e193269a4d800ee45c4` (PR #1505) | Sebastián Alba; MIT Kerberos contributors | `MIT` |
+| `by-name/kr/krb5/CVE-2026-40355-and-CVE-2026-40356.patch` | Exact (`pkgs/by-name/kr/krb5/CVE-2026-40355-and-CVE-2026-40356.patch`) | Upstream MIT krb5 commit `acea6182e46fff3d1d64a3172cdff307b07ca441` (PR #1506) | Greg Hudson; MIT Kerberos contributors | `MIT` |
+| `by-name/li/libressl/tls-default-ca-file.patch` | None (fetched from upstream; referenced by `fetchpatch` in nixpkgs `libressl/default.nix`) | Upstream `libressl/portable` commit `c85e07d0d68129fc1b1c9039b266099c8d735c3d` (PR #1303) | Kenjiro Nakayama; LibreSSL contributors | `ISC` |
+| `by-name/li/libssh2/CVE-2026-7598.patch` | Exact (`pkgs/by-name/li/libssh2/CVE-2026-7598.patch`) | Upstream `libssh2/libssh2` commit `256d04b60d80bf1190e96b0ad1e91b2174d744b1` | libssh2 contributors | `BSD-3-Clause` |
+| `by-name/op/openssh/dont_create_privsep_path.patch` | Exact (`pkgs/tools/networking/openssh/dont_create_privsep_path.patch`) | Nixpkgs PR #16966 | Nixpkgs/NixOS contributors; OpenSSH contributors | `MIT AND BSD-2-Clause` |
+| `by-name/op/openssh/ssh-keysign-8.5.patch` | Exact (`pkgs/tools/networking/openssh/ssh-keysign-8.5.patch`) | Nixpkgs patch for OpenSSH | Nixpkgs/NixOS contributors; OpenSSH contributors | `MIT AND BSD-2-Clause` |
+| `by-name/op/openssl/nix-ssl-cert-file.patch` | Exact (`pkgs/development/libraries/openssl/3.5/nix-ssl-cert-file.patch`) | Nixpkgs patch for OpenSSL 3.5 | Nixpkgs/NixOS contributors; OpenSSL contributors | `MIT AND Apache-2.0` |
+| `by-name/op/openssl/openssl-disable-kernel-detection.patch` | Exact (`pkgs/development/libraries/openssl/3.5/openssl-disable-kernel-detection.patch`) | Nixpkgs patch for OpenSSL 3.5 | Nixpkgs/NixOS contributors; OpenSSL contributors | `MIT AND Apache-2.0` |
+| `by-name/op/openssl/use-etc-ssl-certs-darwin.patch` | Exact (`pkgs/development/libraries/openssl/3.5/use-etc-ssl-certs-darwin.patch`) | Nixpkgs patch for OpenSSL 3.5 | Nixpkgs/NixOS contributors; OpenSSL contributors | `MIT AND Apache-2.0` |
+| `by-name/op/openssl/use-etc-ssl-certs.patch` | Exact (`pkgs/development/libraries/openssl/3.5/use-etc-ssl-certs.patch`) | Nixpkgs patch for OpenSSL 3.5 | Nixpkgs/NixOS contributors; OpenSSL contributors | `MIT AND Apache-2.0` |
+| `by-name/re/readline/link-against-ncurses.patch` | Exact (`pkgs/development/libraries/readline/link-against-ncurses.patch`) | Nixpkgs patch for GNU Readline | Nixpkgs/NixOS contributors; Free Software Foundation, Inc. | `MIT AND GPL-3.0-or-later` |
+| `by-name/re/readline/no-arch_only-8.2.patch` | Exact (`pkgs/development/libraries/readline/no-arch_only-8.2.patch`) | Nixpkgs patch for GNU Readline | Nixpkgs/NixOS contributors; Free Software Foundation, Inc. | `MIT AND GPL-3.0-or-later` |
+| `by-name/wh/which/gcc15.patch` | Exact (`pkgs/by-name/wh/which/gcc15.patch`) | `which-bugs` mailing list (2025-03) | Khem Raj; Free Software Foundation, Inc. | `GPL-3.0-or-later` |
+| `by-name/zl/zlib/export-variable.patch` | Exact (`pkgs/development/libraries/zlib/export-variable.patch`) | Upstream `madler/zlib` commit `3625bc4c8e2015bbd0d902c75d9ef8bb5a8a3c17` (PR #1171) | Robert Wolke; zlib contributors | `Zlib` |
+
+---
+
+## 3. Open Audit Notes and Recommended Follow-ups
+
+- **`by-name/bz/bzip2/bzip2-1.0.6.2-autoconfiscated.patch`**: Contains Stanislav
+  Brabec's SUSE autotools wrapper files (`autogen.sh`, `README.autotools`,
+  `configure.ac`, `Makefile.am`, `bzip2.pc.in`) plus GNU gettext's
+  `m4/visibility.m4` (explicitly licensed under `FSFULLR`, copyright 2005, 2008,
+  2010-2011 Free Software Foundation, Inc.). The SUSE-authored wrapper files do
+  not include an explicit standalone license header beyond intending inclusion
+  in upstream bzip2 (`bzip2-1.0.6`). Replacing this patch with a direct build
+  against bzip2's upstream `Makefile` and `Makefile-libbz2_so` would remove this
+  ambiguity completely.
+- **`by-name/co/coreutils/CVE-2026-56391.patch` and `CVE-2026-56392.patch`**:
+  Both match the diff hunks in pinned Nixpkgs byte-for-byte, but their git
+  commit headers (author attribution to Paul Eggert and Pádraig Brady) were
+  stripped when copied. Attribution is restored here and in `REUSE.toml`.
+- **`by-name/db/db/package.lua`**: Packages Berkeley DB 4.8.30 (`Sleepycat`) and
+  currently omits `meta.license`.
+- **Reducing vendored patches**: Upstream CVE/bugfix patches can be fetched via
+  `std.fetchurl` / `std.fetchpatch`, and 1-3 line packaging edits can be moved
+  into `postPatch` (`substituteInPlace`), avoiding redistribution of third-party
+  patch files altogether.
