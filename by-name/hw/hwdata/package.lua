@@ -14,6 +14,8 @@ return std.package {
   meta = {
     description = "Hardware Database, including Monitors, pci.ids, usb.ids, and video cards",
     homepage = "https://github.com/vcrhonek/hwdata",
-    license = "GPL-2.0-or-later",
+    -- the repository's LICENSE: all of its data under GPL-2.0-or-later or
+    -- XFree86-1.0, either one (pci.ids' own header also offers BSD-3-Clause)
+    license = "GPL-2.0-or-later OR XFree86-1.0",
   },
 }

@@ -6,6 +6,9 @@ return function(platform)
   local build_inputs = {}
   if platform.os == "freebsd" then
     build_inputs = { freebsd.library("libkvm"), freebsd.library("libutil") }
+  elseif platform.os == "linux" then
+    -- capabilities for start-stop-daemon / supervise-daemon (--capabilities)
+    build_inputs = { nixpkgs.libcap }
   end
 
   return std.package {
