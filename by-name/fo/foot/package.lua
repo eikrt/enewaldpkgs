@@ -1,5 +1,7 @@
 -- foot with its terminfo in $out/share/terminfo; foot points TERMINFO there
 -- for its children, so TERM=foot works without a system terminfo entry.
+local freebsd = require("freebsd")
+
 local version = "1.28.0"
 
 return function(platform)
@@ -8,6 +10,11 @@ return function(platform)
     enewald.libxkbcommon, nixpkgs.fontconfig,
   }
   if platform.os ~= "linux" then build_inputs[#build_inputs + 1] = enewald["epoll-shim"] end
+  if platform.os == "freebsd" then
+    -- <threads.h> (C11 threads) is libstdthreads' on FreeBSD
+    build_inputs[#build_inputs + 1] = freebsd.library("libstdthreads")
+    build_inputs[#build_inputs + 1] = nixpkgs["evdev-proto"] -- linux/input-event-codes.h
+  end
 
   return std.package {
     pname = "foot",
